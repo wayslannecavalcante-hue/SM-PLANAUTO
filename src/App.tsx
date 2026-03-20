@@ -228,46 +228,52 @@ export default function App() {
         {currentWeekData?.isStories ? (
           <div className="flex flex-wrap justify-center gap-8">
             {currentWeekData.posts.map((story) => (
-              <div key={story.id} className="w-[320px] h-[568px] bg-[#003399] rounded-[2rem] shadow-xl overflow-hidden relative border-[8px] border-slate-800 flex flex-col items-center text-center px-6 py-10">
+              <div key={story.id} className="w-[320px] h-[568px] bg-[#0B2B5E] rounded-[2rem] shadow-xl overflow-hidden relative border-[8px] border-slate-800 flex flex-col items-center text-center px-6 py-8">
                 {/* Background Pattern (Subtle Hexagon/Diamond) */}
                 <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000), linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000)', backgroundSize: '40px 40px', backgroundPosition: '0 0, 20px 20px' }}></div>
                 
                 <div className="relative z-10 flex flex-col items-center w-full h-full">
                   {/* Header */}
-                  <div className="bg-[#E30613] text-white font-black text-3xl tracking-wider px-6 py-1 w-full mt-4">
-                    ATENÇÃO
-                  </div>
-                  <div className="text-white font-bold text-xl tracking-widest mt-1 mb-10">
-                    ASSOCIADOS
+                  <div className="bg-[#C8102E] text-white font-black text-2xl tracking-widest px-6 py-2 w-[120%] -mx-10 shadow-md transform -skew-x-6 mb-6 mt-2">
+                    <div className="transform skew-x-6">COMUNICADO</div>
                   </div>
 
                   {/* Content */}
-                  <div className="text-white text-[15px] leading-relaxed font-medium mb-8 px-2">
-                    Informamos que no dia<br/>
-                    <span className="font-bold">{story.date}</span>, não haverá<br/>
-                    atendimento administrativo<br/>
-                    em razão do {story.type} de<br/>
-                    {story.title.replace('Feriado ', '')}.
-                  </div>
+                  <div className="flex-1 flex flex-col items-center justify-center w-full">
+                    <div className="bg-white text-[#C8102E] font-black text-xl tracking-widest uppercase px-4 py-1 rounded mb-4 shadow-sm">
+                      {story.type}
+                    </div>
 
-                  <div className="text-white text-[15px] leading-relaxed font-medium mb-auto px-2">
-                    Informamos que a nossa<br/>
-                    Assistência 24h seguirá<br/>
-                    operando normalmente<br/>
-                    para atender você!
+                    <div className="text-white text-sm leading-relaxed font-medium mb-2">
+                      Informamos que no dia
+                    </div>
+
+                    <div className="bg-[#C8102E] text-white font-black text-3xl px-4 py-2 rounded-lg shadow-md mb-4 w-full border-2 border-white/20">
+                      {story.date}
+                    </div>
+
+                    <div className="text-white text-sm leading-relaxed font-medium mb-4 px-2">
+                      não haverá atendimento administrativo em razão do feriado de <br/>
+                      <span className="font-bold text-lg text-amber-300">{story.title.replace('Feriado ', '').replace('Feriado de ', '')}</span>.
+                    </div>
+
+                    <div className="text-white/90 text-xs leading-relaxed font-medium bg-white/10 px-4 py-2 rounded-lg border border-white/10">
+                      Retornaremos no dia <br/>
+                      <span className="font-bold text-white text-sm">{story.returnDate}</span>
+                    </div>
                   </div>
 
                   {/* Footer / Phone */}
-                  <div className="w-full mt-8">
-                    <div className="bg-[#E30613] text-white text-[10px] font-bold tracking-widest py-1 w-full mb-2">
-                      ASSISTÊNCIA 24 HORAS
+                  <div className="w-full mt-6">
+                    <div className="bg-[#C8102E] text-white text-[10px] font-bold tracking-widest py-1.5 w-full mb-2 rounded shadow-sm">
+                      ASSISTÊNCIA 24H NORMAL
                     </div>
-                    <div className="text-white font-bold text-2xl tracking-wider mb-8">
+                    <div className="text-white font-black text-2xl tracking-wider mb-6 drop-shadow-md">
                       0800 006 9127
                     </div>
                     
                     {/* Logo Placeholder */}
-                    <div className="flex flex-col items-center border-t border-white/20 pt-4 w-3/4 mx-auto">
+                    <div className="flex flex-col items-center border-t border-white/20 pt-4 w-full mx-auto">
                       {logoUrl ? (
                         <img src={logoUrl} alt="Logo" className="h-8 object-contain brightness-0 invert" />
                       ) : (
